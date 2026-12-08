@@ -32,8 +32,10 @@ pipeline {
 
         stage('Build Verification') {
             steps {
-                . venv/bin/activate
-                python -m py_compile app.py
+                sh '''
+                    . venv/bin/activate
+                    python -m py_compile app.py
+                '''
             }
         }
     }

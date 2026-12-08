@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Shop — Atelier Vera{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Collection</h2>
+      <span class="thumb-label">{{ products|length }} Pieces</span>
+    </div>
+
+    <div class="filter-bar" role="navigation" aria-label="Category filter">
+      {% for slug, label in categories %}
+        <a href="{{ url_for('shop', category=slug) }}"
+           class="filter-pill {% if active_category == slug %}active{% endif %}">
+          {{ label }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="product-grid">
+      {% for product in products %}
+      <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-card">
+        <div class="product-thumb">
+          <div class="swatch-block" style="background-color: {{ product.swatch }};"></div>
+          <span class="thumb-label">{{ product.category }}</span>
+        </div>
+        <div class="product-meta">
+          <span class="product-title">{{ product.name }}</span>
+          <span class="product-price">&euro;{{ product.price }}</span>
+        </div>
+        <div class="product-color">{{ product.color }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

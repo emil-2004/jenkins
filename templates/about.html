@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}About the Atelier — Atelier Vera{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container prose">
+    <p class="eyebrow">Our Ethos</p>
+    <h1>Designed to outlast seasons.</h1>
+    <p>
+      Founded in 2022, Atelier Vera builds modular wardrobes around tactile natural fibers
+      and unhurried European craftsmanship. Every garment is cut in small, traceable runs
+      with partner mills in Portugal, Italy, and Scotland.
+    </p>
+    <p>
+      Rather than chasing weekly drops, we release two focused editions each year, refining
+      proportions and fabric weights so each piece pairs effortlessly with the last.
+    </p>
+    <a href="{{ url_for('shop') }}" class="btn">View Current Edition</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — Atelier Vera{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container prose">
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <p>The piece or page you are looking for is no longer available.</p>
+    <a href="{{ url_for('index') }}" class="btn">Return Home</a>
+  </div>
+</section>
+{% endblock %}

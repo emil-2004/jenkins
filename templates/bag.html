@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Your Bag — Atelier Vera{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shopping Bag</h2>
+      <a href="{{ url_for('shop') }}" class="link-subtle">Continue Shopping</a>
+    </div>
+
+    {% if items %}
+      <div class="bag-list">
+        {% for item in items %}
+          <div class="bag-row">
+            <div>
+              <div class="product-title">
+                <a href="{{ url_for('product_detail', slug=item.product.slug) }}">
+                  {{ item.product.name }}
+                </a>
+              </div>
+              <div class="product-color">
+                {{ item.product.color }} &bull; Size {{ item.size }} &bull; Qty {{ item.quantity }}
+              </div>
+            </div>
+            <div>&euro;{{ item.line_total }}</div>
+            <form action="{{ url_for('remove_from_bag') }}" method="POST">
+              <input type="hidden" name="slug" value="{{ item.product.slug }}">
+              <input type="hidden" name="size" value="{{ item.size }}">
+              <button type="submit" class="btn-link">Remove</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="bag-summary">
+        <div>
+          <p class="eyebrow">Subtotal</p>
+          <h3>&euro;{{ subtotal }}</h3>
+        </div>
+        <a href="{{ url_for('shop') }}" class="btn btn-outline">Add More Pieces</a>
+      </div>
+    {% else %}
+      <p class="detail-desc">Your bag is currently empty.</p>
+      <a href="{{ url_for('shop') }}" class="btn">Browse Collection</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

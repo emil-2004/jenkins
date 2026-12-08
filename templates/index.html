@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Atelier Vera — Autumn / Winter Collection{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Collection 04 &mdash; Autumn / Winter</p>
+      <h1>Quiet tailoring for everyday rituals.</h1>
+      <p>
+        Considered silhouettes crafted in small batches from virgin wool, organic poplin,
+        and European flax linen.
+      </p>
+      <a href="{{ url_for('shop') }}" class="btn">Explore Collection</a>
+    </div>
+    <div class="hero-visual">
+      <span>Edition 04</span>
+      <small>Natural Fibers &bull; Small-Batch Production</small>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Pieces</h2>
+      <a href="{{ url_for('shop') }}" class="link-subtle">View All</a>
+    </div>
+    <div class="product-grid">
+      {% for product in featured_products %}
+      <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-card">
+        <div class="product-thumb">
+          <div class="swatch-block" style="background-color: {{ product.swatch }};"></div>
+          <span class="thumb-label">{{ product.category }}</span>
+        </div>
+        <div class="product-meta">
+          <span class="product-title">{{ product.name }}</span>
+          <span class="product-price">&euro;{{ product.price }}</span>
+        </div>
+        <div class="product-color">{{ product.color }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

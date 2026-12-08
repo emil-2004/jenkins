@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} — Atelier Vera{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="detail-grid">
+    <div class="detail-visual">
+      <div class="swatch-block" style="background-color: {{ product.swatch }};"></div>
+      <span class="thumb-label">{{ product.color }} &bull; {{ product.category }}</span>
+    </div>
+
+    <div class="detail-info">
+      <p class="eyebrow">{{ product.category }}</p>
+      <h1>{{ product.name }}</h1>
+      <p class="detail-price">&euro;{{ product.price }}</p>
+      <p class="detail-desc">{{ product.description }}</p>
+
+      <form action="{{ url_for('add_to_bag') }}" method="POST">
+        <input type="hidden" name="slug" value="{{ product.slug }}">
+        <div class="size-group">
+          <label>Select Size</label>
+          <div class="size-options">
+            {% for size in product.sizes %}
+              <label class="size-radio">
+                <input type="radio" name="size" value="{{ size }}" {% if loop.first %}checked{% endif %}>
+                <span>{{ size }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+        <button type="submit" class="btn">Add to Bag</button>
+      </form>
+
+      <ul class="detail-specs">
+        {% for detail in product.details %}
+          <li>&mdash; {{ detail }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

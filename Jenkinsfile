@@ -3,12 +3,12 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/USERNAME/REPOSITORY.git'
-            }
-        }
+       stage('Checkout') {
+    steps {
+        git branch: 'main',
+            url: 'https://github.com/emil-2004/jenkins.git'
+    }
+}
 
         stage('Install Dependencies') {
             steps {

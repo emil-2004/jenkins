@@ -1,14 +1,15 @@
+
 pipeline {
     agent any
 
     stages {
 
-       stage('Checkout') {
-    steps {
-        git branch: 'main',
-            url: 'https://github.com/emil-2004/jenkins.git'
-    }
-}
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/emil-2004/jenkins.git'
+            }
+        }
 
         stage('Install Dependencies') {
             steps {
@@ -31,13 +32,10 @@ pipeline {
 
         stage('Build Verification') {
             steps {
-                sh '''
-                    . venv/bin/activate
-                    python -m py_compile app.py
-                '''
+                . venv/bin/activate
+                python -m py_compile app.py
             }
         }
-
     }
 
     post {

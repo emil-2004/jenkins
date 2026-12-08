@@ -22,13 +22,13 @@ pipeline {
         }
 
         stage('Run Tests') {
-            steps {
-                sh '''
-                    . venv/bin/activate
-                    pytest test_app.py
-                '''
-            }
-        }
+    steps {
+        sh '''
+            . venv/bin/activate
+            pytest tests/test_app.py
+        '''
+    }
+}
 
         stage('Build Verification') {
             steps {
